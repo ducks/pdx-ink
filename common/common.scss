@@ -154,6 +154,8 @@ button, input, select, textarea { border-color: var(--pdx-rule); font-family: va
   .directory-filters .directory-filters__field { min-width: 0; width: 100%; margin: 0; }
   .directory-filters .control-group > .control-label { margin-bottom: 0.5rem; color: var(--pdx-muted); font: 600 0.85rem/1.4 var(--font-family); }
   .directory-filters input, .directory-filters select { width: 100%; min-height: 46px; margin: 0; border: 1px solid var(--pdx-rule); background: var(--secondary); color: var(--primary); border-radius: 6px; font-size: 1rem; box-sizing: border-box; }
+  .directory-filters .directory-multi-filter > .directory-multi-filter__summary { min-height: 46px; border: 1px solid var(--pdx-rule); background: var(--secondary); color: var(--primary); border-radius: 6px; font-size: 1rem; box-sizing: border-box; }
+  .directory-filters .directory-multi-filter__options { border-color: var(--pdx-rule); border-radius: 6px; background: var(--secondary); }
   .directory-filters__actions { display: flex; align-items: center; gap: 0.75rem; }
   .directory-filters .btn { min-height: 46px; padding-inline: 1.5rem; }
   .directory-content { min-width: 0; }
