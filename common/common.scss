@@ -165,14 +165,14 @@ button, input, select, textarea { border-color: var(--pdx-rule); font-family: va
   .directory-results-header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
   .directory-results-header h2 { margin: 0; font: 600 1.6rem/1.2 var(--heading-font-family); letter-spacing: -0.03em; }
   .directory-results, .directory-results__count { margin: 0; color: var(--pdx-muted); font-size: 0.95rem; }
-  .directory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  .directory-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
   .directory-card { container-type: inline-size; border: 1px solid var(--pdx-rule); border-radius: 12px; box-shadow: none; background: var(--secondary); overflow: hidden; transition: box-shadow 150ms, transform 150ms; }
   .directory-card:hover, .directory-card:focus-within { transform: translateY(-3px); box-shadow: 4px 5px 0 var(--pdx-ink); border-color: var(--pdx-ink); }
   .directory-card__link { display: flex; flex-direction: column; height: 100%; color: var(--primary); }
-  .directory-card__body { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; }
-  .directory-card__image { height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0; }
+  .directory-card__body { padding: 1.25rem; display: flex; flex-direction: column; flex: 1; }
+  .directory-card__image { height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 0; }
   .directory-card__placeholder {
-    position: relative; box-sizing: border-box; overflow: hidden; height: auto; aspect-ratio: 4 / 3;
+    position: relative; box-sizing: border-box; overflow: hidden; height: auto; aspect-ratio: 4 / 5;
     display: grid; place-items: center; font: 600 clamp(4rem, 25cqi, 7rem)/1 var(--heading-font-family);
     letter-spacing: -0.06em; color: #302326; background: #d5c6ee;
     &::before { content: ""; position: absolute; width: 70%; height: 70%; border: 2px solid #302326; border-radius: 50%; transform: rotate(-12deg); }
@@ -186,7 +186,7 @@ button, input, select, textarea { border-color: var(--pdx-rule); font-family: va
   .directory-card:nth-child(6n + 5) .directory-card__placeholder::before { border-radius: 50% 50% 14% 14%; transform: rotate(8deg); }
   .directory-card:nth-child(6n) .directory-card__placeholder::before { border-radius: 65% 35% 55% 45% / 40% 55% 45% 60%; transform: rotate(-16deg); }
   .directory-card__kind { margin: 0 0 0.5rem; color: var(--tertiary); font: 600 0.7rem/1.4 var(--font-family); letter-spacing: 0.12em; text-transform: uppercase; }
-  .directory-card__title { margin: 0; font: 600 1.9rem/1.1 var(--heading-font-family); letter-spacing: -0.04em; }
+  .directory-card__title { margin: 0; font: 600 1.6rem/1.1 var(--heading-font-family); letter-spacing: -0.04em; }
   .directory-card__location { margin: 0.6rem 0 0; color: var(--pdx-muted); font-size: 0.9rem; }
   .directory-card__excerpt { margin: 1rem 0; color: var(--pdx-muted); font-size: 1rem; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .directory-tags { gap: 0.4rem; margin-bottom: 1.25rem; }
@@ -211,6 +211,7 @@ button, input, select, textarea { border-color: var(--pdx-rule); font-family: va
   .directory-footer { margin-top: 2rem; color: var(--pdx-muted); font-size: 0.9rem; }
 }
 @media (max-width: 1240px) {
+  .discourse-directory .directory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   /* A quarter of the row is too narrow for both buttons here. */
   .discourse-directory .directory-filters .directory-filters__field:first-of-type { grid-column: 1 / span 2; }
   .discourse-directory .directory-filters .directory-filters__actions { grid-column: 3 / span 2; }
