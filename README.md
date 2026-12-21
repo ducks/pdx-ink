@@ -75,6 +75,16 @@ permissions. Invalid external destinations are omitted. Images require alt text.
 The theme disables Discourse's built-in welcome banner through a theme-specific
 site setting to avoid two competing introductions.
 
+## Quadrants and neighborhoods
+
+The directory groups neighborhoods by quadrant (discourse-directory districts).
+`data/portland-neighborhoods.csv` holds the six quadrants and the city's 93
+neighborhoods. In admin settings, set `discourse directory city` to Portland and
+the district labels to Quadrant and Quadrants. Then copy the CSV into the app
+container and, from `/var/www/discourse`, run
+`bin/rake "directory:import_places[/tmp/portland-neighborhoods.csv]"` for a dry
+run and the same with `APPLY=1` to write. See `data/README.md` for the source.
+
 ## Reproduce the demonstration
 
 See [the staging guide](docs/STAGING.md). The included snapshot contains the
