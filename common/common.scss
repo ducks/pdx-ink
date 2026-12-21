@@ -150,7 +150,10 @@ button, input, select, textarea { border-color: var(--pdx-rule); font-family: va
   .directory-browser { display: grid; grid-template-columns: 1fr; gap: 2.5rem; }
   .directory-filter-panel { padding: 1.5rem; border: 1px solid var(--pdx-rule); border-radius: 12px; background: var(--pdx-surface); }
   #directory-filter-title { margin: 0 0 1rem; font: 600 0.8rem/1.4 var(--font-family); letter-spacing: 0.08em; text-transform: uppercase; }
-  .directory-filters { display: grid; grid-template-columns: 1.5fr 1fr 1fr auto; align-items: end; gap: 1rem; background: transparent; border: 0; padding: 0; margin: 0; }
+  .directory-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 1rem; background: transparent; border: 0; padding: 0; margin: 0; }
+  /* Search and the buttons take the first row; however many dropdowns a tab has fill the rows below, four across. */
+  .directory-filters .directory-filters__field:first-of-type { grid-column: 1 / span 3; }
+  .directory-filters .directory-filters__actions { grid-column: 4; grid-row: 1; justify-content: flex-end; }
   .directory-filters .directory-filters__field { min-width: 0; width: 100%; margin: 0; }
   .directory-filters .control-group > .control-label { margin-bottom: 0.5rem; color: var(--pdx-muted); font: 600 0.85rem/1.4 var(--font-family); }
   .directory-filters input, .directory-filters select { width: 100%; min-height: 46px; margin: 0; border: 1px solid var(--pdx-rule); background: var(--secondary); color: var(--primary); border-radius: 6px; font-size: 1rem; box-sizing: border-box; }
@@ -207,6 +210,11 @@ button, input, select, textarea { border-color: var(--pdx-rule); font-family: va
   .directory-map { border: 1px solid var(--pdx-rule); border-radius: 12px; }
   .directory-footer { margin-top: 2rem; color: var(--pdx-muted); font-size: 0.9rem; }
 }
+@media (max-width: 1240px) {
+  /* A quarter of the row is too narrow for both buttons here. */
+  .discourse-directory .directory-filters .directory-filters__field:first-of-type { grid-column: 1 / span 2; }
+  .discourse-directory .directory-filters .directory-filters__actions { grid-column: 3 / span 2; }
+}
 @media (max-width: 1000px) {
   .discourse-directory .directory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -229,7 +237,8 @@ button, input, select, textarea { border-color: var(--pdx-rule); font-family: va
     .directory-view-toggle .btn { padding-inline: 0.75rem; }
     .directory-filter-panel { padding: 1rem; }
     .directory-filters { grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .directory-filters__field:first-of-type, .directory-filters__actions { grid-column: 1 / -1; }
+    .directory-filters .directory-filters__field:first-of-type, .directory-filters .directory-filters__actions { grid-column: 1 / -1; grid-row: auto; }
+    .directory-filters .directory-filters__actions { justify-content: stretch; }
     .directory-filters .btn { width: 100%; }
     .directory-grid { gap: 1.25rem; }
     .directory-record__header { grid-template-columns: 1fr; }
