@@ -77,15 +77,13 @@ site setting to avoid two competing introductions.
 
 ## Quadrants and neighborhoods
 
-The directory groups neighborhoods by quadrant and places each shop in a
-quadrant by its address prefix (discourse-directory districts).
-`scripts/load-quadrants.rb` sets the city and labels, adds the six quadrants
-and the city's 93 neighborhoods from `data/portland-neighborhoods.tsv`, and
-groups existing neighborhoods by name. It never deletes; neighborhoods missing
-from the city's list are reported. Copy this repository into the app container
-at `/tmp/pdx-ink`, then from `/var/www/discourse` run
-`bin/rails runner /tmp/pdx-ink/scripts/load-quadrants.rb` for a dry run and
-the same with `APPLY=1` to write. See `data/README.md` for the source.
+The directory groups neighborhoods by quadrant (discourse-directory districts).
+`data/portland-neighborhoods.csv` holds the six quadrants and the city's 93
+neighborhoods. In admin settings, set `discourse directory city` to Portland and
+the district labels to Quadrant and Quadrants. Then copy the CSV into the app
+container and, from `/var/www/discourse`, run
+`bin/rake "directory:import_places[/tmp/portland-neighborhoods.csv]"` for a dry
+run and the same with `APPLY=1` to write. See `data/README.md` for the source.
 
 ## Reproduce the demonstration
 
