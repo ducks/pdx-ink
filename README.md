@@ -75,6 +75,18 @@ permissions. Invalid external destinations are omitted. Images require alt text.
 The theme disables Discourse's built-in welcome banner through a theme-specific
 site setting to avoid two competing introductions.
 
+## Quadrants and neighborhoods
+
+The directory groups neighborhoods by quadrant and places each shop in a
+quadrant by its address prefix (discourse-directory districts).
+`scripts/load-quadrants.rb` sets the city and labels, adds the six quadrants
+and the city's 93 neighborhoods from `data/portland-neighborhoods.tsv`, and
+groups existing neighborhoods by name. It never deletes; neighborhoods missing
+from the city's list are reported. Copy this repository into the app container
+at `/tmp/pdx-ink`, then from `/var/www/discourse` run
+`bin/rails runner /tmp/pdx-ink/scripts/load-quadrants.rb` for a dry run and
+the same with `APPLY=1` to write. See `data/README.md` for the source.
+
 ## Reproduce the demonstration
 
 See [the staging guide](docs/STAGING.md). The included snapshot contains the
